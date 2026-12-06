@@ -1,34 +1,38 @@
-# Meine Website
+# Justin Hyseni – persönliche Website
 
-Eine persönliche Website als einzelne Datei: `index.html`. Es braucht kein Build-Tool und kein Framework.
-Öffne die Datei einfach im Browser.
+Eine einzelne Datei: `index.html`. Es gibt keinen Build-Schritt und kein Framework, und die Seite lädt nichts von fremden Servern
+(keine Google Fonts, keine CDN-Skripte, keine Cookies, kein Tracking). Öffne die Datei einfach im Browser.
 
 ## Aufbau
 
-- **Kopfbereich** mit gezeichneter Berglandschaft (nachts im Dark Mode mit Mond und Sternen)
-- **Über mich** mit Steckbrief
-- **Was ich mache**: drei Schwerpunkte
-- **Projekte**: drei Karten mit Bild, Text und Stichworten
-- **Werdegang**: Zeitleiste
-- **Kontakt**: E-Mail mit Kopier-Knopf und Links zu sozialen Netzwerken
+- **Kopfbereich:** Name, Begrüßung und eine sich ständig drehende Erde (Punkt-Raster mit Küstenlinien und Satellitenbahn),
+  darunter eine Messleiste mit Ortszeit und Zeitzone der Besucher und dem aktuellen Blickpunkt auf der Erde
+- **Über mich:** kurzer Text und ein Profil mit den öffentlichen Angaben
+- **Grundsätze dieser Seite:** nur öffentliche Angaben, keine Cookies, direkter Kontakt
+- **Kontakt:** E-Mail (mit Kopier-Knopf), Instagram, GitHub und ein Formular, das die Nachricht im E-Mail-Programm öffnet
 
-## Eigene Inhalte eintragen
+## Was auf der Seite steht und was nicht
 
-Alle Texte sind **Beispielinhalte** („Max Mustermann“). Ersetze sie in `index.html`:
+| Steht drauf (öffentlich) | Steht bewusst nicht drauf |
+| --- | --- |
+| Name: Justin Hyseni | Wohnadresse, Stadt, Telefonnummer |
+| E-Mail: justinhyseni.bo@gmail.com | weitere private E-Mail-Adressen |
+| Instagram: @justin.hyseni | Geburtsdatum, Alter |
+| GitHub: justinhysenibo-png | Schule, Arbeitgeber, Familie |
+| | erfundene Projekte oder Lebensläufe |
 
-1. Name: suche nach `Max Mustermann`, `Max` und den Initialen `MM`.
-2. Texte in den Abschnitten `ueber-mich`, `projekte`, `werdegang` und `kontakt` anpassen.
-3. E-Mail: `max@example.com` an zwei Stellen ersetzen.
-4. Social-Links: die `href`-Adressen bei GitHub, Instagram und LinkedIn auf deine Profile setzen.
-5. Den Hinweis „Beispielinhalt: …“ unter den Knöpfen im Kopfbereich löschen.
+## Inhalte ändern
 
-Farben stehen gesammelt oben im `<style>`-Block (`--forest`, `--accent`, `--sky1` usw.).
+- Texte stehen direkt im HTML in den Abschnitten `ueber-mich`, `grundsaetze` und `kontakt`.
+- Die E-Mail-Adresse steht an mehreren Stellen; im Skript zusätzlich als `MAIL`.
+- Die Erddaten (Landpunkte und Küstenlinien, abgeleitet aus Natural Earth / world-atlas, gemeinfrei)
+  stehen im Skript in `DATA`. Diese Zeile nicht von Hand bearbeiten.
 
 ## Online stellen mit GitHub Pages
 
 1. Auf GitHub im Repository: **Settings → Pages**.
-2. Bei „Source“ **Deploy from a branch** wählen, dann den Branch (z. B. `main`) und den Ordner `/ (root)`.
-3. Nach ungefähr einer Minute ist die Seite unter `https://<dein-benutzername>.github.io/mein-repo/` erreichbar.
+2. Bei „Source“ **Deploy from a branch** wählen, dann den Branch und den Ordner `/ (root)`.
+3. Nach ungefähr einer Minute ist die Seite unter `https://justinhysenibo-png.github.io/mein-repo/` erreichbar.
 
-Hinweis: Wenn du die Seite geschäftlich nutzt (z. B. als Freiberufler), brauchst du in Deutschland ein Impressum
-und eine Datenschutzerklärung.
+Für eine rein private Seite ist in Deutschland normalerweise kein Impressum nötig. Wenn du die Seite geschäftlich nutzt,
+brauchst du ein Impressum und eine Datenschutzerklärung.
