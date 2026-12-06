@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Website</title>
+<meta name="description" content="Persönliche Website: über mich, Projekte, Werdegang und Kontakt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4134'/%3E%3Cpath d='M4 26 13 11l5 8 3-4 7 11z' fill='%23ff6a3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE  persönlich und warm, ein illustriertes Plakat statt einer Visitenkarte
+   IDEA   ein Reiseplakat aus den Bergen: Morgendämmerung, Gipfel, Wald, darunter die eigene Geschichte
+   PICTURE eine Berglandschaft über die ganze Breite, Sonne zwischen den Gipfeln, nachts Mond und Sterne
+   COLOUR weiß, Waldgrün #0f4134 als Hauptfeld, Himmelblau bis Morgenrot, Akzent Koralle #ff6a3d
+   TYPE   Fraunces für Titel, Instrument Sans für Text
+   LAYOUT Laptop: Titel oben links im Himmel, Berge rechts groß; Telefon: Titel, Bild, dann Inhalte */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#10231f,#e6efeb);--soft:light-dark(#4a5f59,#a9bcb5);--line:light-dark(#dbe5e1,#22352f);
+--sky1:light-dark(#8fd0e8,#05101c);--sky2:light-dark(#ffe1c2,#1a3345);
+--sun:light-dark(#ff7a45,#f3eed6);--halo:light-dark(#ffe6c4,#f3eed6);--cloud:light-dark(#fff8ef,#1f3646);--bird:light-dark(#2d4a52,#2d4a52);
+--m1:light-dark(#a3cdd2,#1c3943);--m2:light-dark(#5a9aa0,#2b5058);--m2s:light-dark(#3d7980,#1d3a41);--snow:light-dark(#ffffff,#c6d4da);--snows:light-dark(#d3e5ea,#8ea2aa);
+--m3:light-dark(#2f7360,#163b32);--t:light-dark(#215d4b,#10302a);--ts:light-dark(#184838,#0a231e);
+--forest:light-dark(#0f4134,#0a2620);--onf:#e9f3ef;--onf2:#b5d0c6;
+--leaf:light-dark(#0f6b55,#72c9aa);--accent:light-dark(#ff6a3d,#ff8a5c);--onacc:#1d0f08;
+--card:light-dark(#ffffff,#101e1a);--stars:0}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--stars:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--stars:1}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn.pri{background:var(--accent);color:var(--onacc)}
+.btn.sec{border-color:currentColor;color:var(--ink);background:color-mix(in srgb,var(--bg) 35%,transparent)}
+
+/* Kopf mit Landschaft */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 78%);display:flex;flex-direction:column;isolation:isolate}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:20px max(5vw,16px);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px;text-decoration:none}
+.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--forest);color:var(--onf);font:700 15px/1 Fraunces,Georgia,serif}
+.links{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:500}
+.links a:hover{background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.intro{position:relative;z-index:2;padding:clamp(24px,5vw,72px) max(5vw,16px) 28px;max-width:calc(680px + 10vw)}
+.intro h1{font-size:clamp(44px,6.2vw,82px)}
+.intro .lead{font-size:clamp(18px,1.6vw,21px);margin-top:20px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{margin-top:18px;font-size:14px;color:var(--soft)}
+.scene{display:block;width:100%;height:clamp(260px,56vw,440px);margin-top:-8px}
+@media (min-width:1000px){
+.hero{min-height:clamp(640px,92svh,880px)}
+.scene{position:absolute;inset:0;height:100%;z-index:1;margin:0}
+}
+.sun{animation:rise 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(120px)}}
+@media (prefers-reduced-motion:reduce){.sun{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+.c-sun{fill:var(--sun)}
+.c-halo{fill:var(--halo);opacity:.4}
+.c-cloud{fill:var(--cloud);opacity:calc(1 - var(--stars))}
+.c-bird{fill:none;stroke:var(--bird);stroke-width:2.4;stroke-linecap:round;opacity:calc(1 - var(--stars))}
+.c-star{fill:#fff;opacity:var(--stars)}
+.c-m1{fill:var(--m1)}
+.c-m2{fill:var(--m2)}
+.c-m2s{fill:var(--m2s)}
+.c-snow{fill:var(--snow)}
+.c-snows{fill:var(--snows)}
+.c-m3{fill:var(--m3)}
+.c-t{fill:var(--t)}
+.c-ts{fill:var(--ts)}
+.c-f{fill:var(--forest)}
+
+/* Über mich */
+.about{background:var(--forest);color:var(--onf)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.about p{max-width:36em;margin-top:18px;color:var(--onf)}
+.facts{margin:0;background:color-mix(in srgb,var(--onf) 8%,transparent);border:1px solid color-mix(in srgb,var(--onf) 18%,transparent);border-radius:20px;padding:8px 24px}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--onf) 14%,transparent)}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--onf2)}
+.facts dd{margin:0;font-weight:500}
+
+/* Was ich mache */
+.doing .wrap>p{color:var(--soft);margin-top:14px;max-width:38em}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+.trio article{padding-top:24px;border-top:2px solid var(--ink)}
+.trio svg{width:56px;height:56px;display:block;margin-bottom:16px}
+.trio p{color:var(--soft);margin-top:10px}
+.i-l{fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.i-a{fill:var(--accent)}
+
+/* Projekte */
+.projects{padding-top:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.head p{color:var(--soft);max-width:30em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.art{display:block;width:100%;aspect-ratio:5/3;height:auto;background:color-mix(in srgb,var(--c) 15%,var(--bg))}
+.art .k{fill:var(--c)}
+.art .s{fill:none;stroke:var(--c);stroke-linecap:round;stroke-linejoin:round}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .meta{font-size:14px;color:var(--soft)}
+.card p{color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding:8px 0 0;list-style:none}
+.tags li{font-size:14px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink)}
+
+/* Werdegang */
+.path{background:color-mix(in srgb,var(--leaf) 7%,var(--bg))}
+.path .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,80px)}
+.path .side p{color:var(--soft);margin-top:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:clamp(20px,3vw,40px)}
+.steps li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:8px;padding:24px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:2px solid var(--ink)}
+.yr{font:700 clamp(26px,3vw,34px)/1.1 Fraunces,Georgia,serif;color:var(--leaf);white-space:nowrap}
+.steps h3{font-size:21px}
+.steps .where{font-size:15px;color:var(--soft);margin-top:4px}
+.steps p{margin-top:10px}
+
+/* Kontakt */
+.contact{background:var(--accent);color:var(--onacc)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.contact h2{font-size:clamp(36px,5vw,58px)}
+.contact .wrap>div>p{margin-top:18px;max-width:30em;font-size:18px}
+.mail{background:#fff8f3;color:var(--onacc);border-radius:22px;padding:24px;box-shadow:0 2px 0 rgba(29,15,8,.18)}
+.mail .lbl{font-size:14px;color:#6b4a3a}
+.mail .addr{font:600 clamp(20px,2.4vw,26px)/1.25 inherit;font-family:inherit;margin:6px 0 16px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.mail .btn.pri{background:var(--onacc);color:#fff8f3}
+.mail .btn.sec{color:var(--onacc);background:transparent}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid #ecd9cd}
+.socials a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#f7e6db;text-decoration:none;font-weight:500}
+.socials a:hover{background:#f1d6c6}
+
+footer{background:var(--forest);color:var(--onf2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+footer .band{padding-block:28px}
+footer a{color:var(--onf);min-height:44px;display:inline-flex;align-items:center}
+
+@media (max-width:900px){
+.about .wrap,.path .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+.trio,.cards{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:minmax(0,1fr)}
+.facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+.links{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 14px);margin-left:-7px}
+.links a{padding:0 7px;font-size:15px;white-space:nowrap}
+.intro{padding-top:16px}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <nav class="top" aria-label="Hauptnavigation">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">MM</span>Max Mustermann</a>
+    <ul class="links">
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#werdegang">Werdegang</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+  <div class="intro">
+    <h1>Hallo, ich bin Max.</h1>
+    <p class="lead">Ich gestalte Websites für kleine Läden und Vereine und bin am liebsten mit der Kamera in den Bergen unterwegs. Hier findest du, woran ich gerade arbeite und wie du mich erreichst.</p>
+    <div class="cta">
+      <a class="btn pri" href="#projekte">Projekte ansehen</a>
+      <a class="btn sec" href="#kontakt">Kontakt aufnehmen</a>
+    </div>
+    <p class="note">Beispielinhalt: Name, Texte und Projekte durch deine eigenen ersetzen.</p>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Berglandschaft in der Morgendämmerung mit Sonne zwischen den Gipfeln und Wald im Vordergrund"></svg>
+</header>
+
+<main>
+  <section class="about band" id="ueber-mich">
+    <div class="wrap">
+      <div>
+        <h2>Über mich</h2>
+        <p>Ich bin Webdesigner aus Berlin. Seit ein paar Jahren baue ich Websites, die schnell laden, auf dem Handy gut aussehen und von ihren Besitzern selbst gepflegt werden können.</p>
+        <p>Wenn ich nicht am Rechner sitze, wandere ich durch die Alpen und fotografiere Landschaften im ersten Licht. Viele Farben und Formen auf dieser Seite stammen von dort.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Wohnort</dt><dd>Berlin</dd></div>
+        <div><dt>Beruf</dt><dd>Webdesigner, freiberuflich</dd></div>
+        <div><dt>Sprachen</dt><dd>Deutsch, Englisch</dd></div>
+        <div><dt>Interessen</dt><dd>Fotografie, Wandern, Typografie</dd></div>
+        <div><dt>Gerade dabei</dt><dd>Eine Wander-App für Hüttentouren</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="doing band" aria-labelledby="t-doing">
+    <div class="wrap">
+      <h2 id="t-doing">Was ich mache</h2>
+      <p>Drei Dinge, mit denen ich die meiste Zeit verbringe.</p>
+      <div class="trio">
+        <article>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><rect class="i-l" x="5" y="9" width="46" height="38" rx="6"/><path class="i-l" d="M5 19h46"/><circle class="i-a" cx="11" cy="14" r="2"/><circle class="i-a" cx="17" cy="14" r="2"/><rect class="i-a" x="11" y="25" width="15" height="15" rx="2"/><path class="i-l" d="M32 27h13M32 33h13M32 39h8"/></svg>
+          <h3>Webdesign</h3>
+          <p>Klare Websites für Cafés, Praxen und Vereine, von der ersten Skizze bis zur fertigen Seite im Netz.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path class="i-l" d="M6 19a5 5 0 0 1 5-5h7l4-5h12l4 5h7a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z"/><circle class="i-l" cx="28" cy="30" r="9"/><circle class="i-a" cx="28" cy="30" r="4"/><circle class="i-a" cx="43" cy="21" r="2"/></svg>
+          <h3>Fotografie</h3>
+          <p>Berge, Seen und Hütten, meist kurz nach Sonnenaufgang. Ausgewählte Bilder gibt es als Drucke.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path class="i-l" d="M18 16 7 28l11 12M38 16l11 12-11 12"/><path class="i-l" d="M32 10 24 46"/><circle class="i-a" cx="28" cy="28" r="3"/></svg>
+          <h3>Kleine Web-Apps</h3>
+          <p>Werkzeuge, die mir selbst fehlen: Tourenplaner, Packlisten und ein Kalender für Hüttenübernachtungen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects band" id="projekte" aria-labelledby="t-proj">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="t-proj">Projekte</h2>
+        <p>Eine Auswahl aus den letzten zwei Jahren.</p>
+      </div>
+      <div class="cards">
+        <article class="card" style="--c:#e8582c">
+          <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle class="k" cx="285" cy="92" r="34" opacity=".55"/>
+            <path class="k" opacity=".3" d="M0 168 60 128l50 20 60-58 60 50 60-30 60 40 50-30v120H0z"/>
+            <path class="k" opacity=".6" d="M0 200l80-50 60 35 70-45 70 50 60-30 60 25v55H0z"/>
+            <path class="k" d="M0 226q100-30 200-6t200-10v30H0z"/>
+          </svg>
+          <div class="body">
+            <span class="meta">2026, Fotografie</span>
+            <h3>Erstes Licht</h3>
+            <p>Ein Online-Portfolio mit vierzig Bergpanoramen aus den Allgäuer Alpen, sortiert nach Jahreszeit.</p>
+            <ul class="tags"><li>Portfolio</li><li>Bildbearbeitung</li></ul>
+          </div>
+        </article>
+        <article class="card" style="--c:#14785f">
+          <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect class="k" width="400" height="28" opacity=".18"/>
+            <circle class="k" cx="18" cy="14" r="5" opacity=".6"/><circle class="k" cx="34" cy="14" r="5" opacity=".6"/><circle class="k" cx="50" cy="14" r="5" opacity=".6"/>
+            <ellipse class="k" cx="200" cy="200" rx="92" ry="14" opacity=".4"/>
+            <path class="k" d="M138 112h124v38q0 38-62 38t-62-38z"/>
+            <path class="s" stroke-width="10" d="M262 124q32 0 32 22t-32 22"/>
+            <path class="s" stroke-width="6" opacity=".5" d="M176 96q-10-14 0-28t0-28M202 96q-10-14 0-28t0-28M228 96q-10-14 0-28t0-28"/>
+          </svg>
+          <div class="body">
+            <span class="meta">2025, Webdesign</span>
+            <h3>Café Morgenrot</h3>
+            <p>Neue Website für ein Nachbarschaftscafé mit Wochenkarte, die das Team jeden Montag selbst aktualisiert.</p>
+            <ul class="tags"><li>Website</li><li>Barrierefrei</li></ul>
+          </div>
+        </article>
+        <article class="card" style="--c:#2a76b8">
+          <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <ellipse class="s" cx="200" cy="130" rx="190" ry="96" stroke-width="2" opacity=".25"/>
+            <ellipse class="s" cx="200" cy="130" rx="140" ry="70" stroke-width="2" opacity=".25"/>
+            <ellipse class="s" cx="200" cy="130" rx="90" ry="44" stroke-width="2" opacity=".25"/>
+            <rect class="s" x="148" y="18" width="104" height="206" rx="18" stroke-width="7"/>
+            <path class="s" stroke-width="5" stroke-dasharray="2 11" d="M176 186c0-40 52-28 46-70s-38-30-22-62"/>
+            <circle class="k" cx="176" cy="188" r="7"/>
+            <path class="k" d="M200 30a13 13 0 0 1 13 13c0 10-13 22-13 22s-13-12-13-22a13 13 0 0 1 13-13z"/>
+          </svg>
+          <div class="body">
+            <span class="meta">2025, Web-App</span>
+            <h3>Hüttenplaner</h3>
+            <p>Ein Prototyp, der mehrtägige Touren plant und zeigt, welche Hütten an welchem Abend noch Plätze haben.</p>
+            <ul class="tags"><li>Prototyp</li><li>Karten</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="path band" id="werdegang" aria-labelledby="t-path">
+    <div class="wrap">
+      <div class="side">
+        <h2 id="t-path">Werdegang</h2>
+        <p>Vom Schülerpraktikum in einer Druckerei bis zur eigenen Selbstständigkeit.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="yr">2024 – heute</span><div><h3>Freiberuflicher Webdesigner</h3><p class="where">Berlin</p><p>Websites und kleine Web-Apps für lokale Betriebe, Vereine und Kulturprojekte.</p></div></li>
+        <li><span class="yr">2021 – 2024</span><div><h3>Ausbildung zum Mediengestalter</h3><p class="where">Agentur in Potsdam</p><p>Schwerpunkt digitale Medien: Gestaltung, HTML und CSS, Bildbearbeitung und Kundengespräche.</p></div></li>
+        <li><span class="yr">2021</span><div><h3>Abitur</h3><p class="where">Gymnasium in Berlin</p><p>Leistungskurse Kunst und Informatik, erste eigene Website für die Schülerzeitung.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact band" id="kontakt" aria-labelledby="t-contact">
+    <div class="wrap">
+      <div>
+        <h2 id="t-contact">Schreib mir.</h2>
+        <p>Du brauchst eine Website, hast eine Frage zu meinen Fotos oder willst einfach Hallo sagen? Ich antworte meist innerhalb von zwei Tagen.</p>
+      </div>
+      <div class="mail">
+        <div class="lbl">E-Mail</div>
+        <div class="addr" id="addr">max@example.com</div>
+        <div class="row">
+          <button class="btn pri" id="copy" type="button">Adresse kopieren</button>
+          <a class="btn sec" href="mailto:max@example.com">E-Mail schreiben</a>
+        </div>
+        <div class="socials">
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="band">
+    <div class="wrap">
+      <span>© <span id="yr">2026</span> Max Mustermann</span>
+      <a href="#top">Nach oben ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const W = 1440, H = 800;
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const far = x => 590 - 255 * ss(380, 1300, x) + 16 * Math.sin(x / 53) + 9 * Math.sin(x / 21);
+  const near = x => 692 - 110 * ss(700, 1440, x) + 18 * Math.sin(x / 130 + 1);
+  const fore = x => 754 - 26 * ss(1000, 1440, x) + 8 * Math.sin(x / 170);
+  const area = f => { let d = 'M0 ' + H; for (let x = 0; x <= W; x += 16) d += ' L' + x + ' ' + f(x).toFixed(1); return d + ' L' + W + ' ' + H + 'Z'; };
+
+  const stars = Array.from({ length: 70 }, () =>
+    '<circle class="c-star" cx="' + (740 + rnd() * 700).toFixed(0) + '" cy="' + (20 + rnd() * 380).toFixed(0) + '" r="' + (0.8 + rnd() * 1.6).toFixed(1) + '"/>').join('');
+
+  const cloud = (x, y, s) => '<g class="c-cloud" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-80 0h160a24 24 0 0 0-30-26 36 36 0 0 0-62-14 30 30 0 0 0-52 14 24 24 0 0 0-16 26z"/></g>';
+  const birds = [[860, 170, 1], [895, 148, .8], [930, 182, .7]].map(([x, y, s]) =>
+    '<path class="c-bird" transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0 0q7-8 14 0q7-8 14 0"/>').join('');
+
+  const peaks = [[1180, 175, 300], [960, 305, 235], [1390, 250, 220], [800, 430, 190], [640, 505, 170]];
+  const peakSvg = peaks.map(([x, py, hw]) => {
+    const h = H - py, dx = hw * 0.2, dy = h * 0.2, mid = x + hw * 0.12;
+    let g = '<polygon class="c-m2" points="' + x + ',' + py + ' ' + (x - hw) + ',' + H + ' ' + mid + ',' + H + '"/>' +
+            '<polygon class="c-m2s" points="' + x + ',' + py + ' ' + mid + ',' + H + ' ' + (x + hw) + ',' + H + '"/>';
+    if (py < 400) {
+      g += '<polygon class="c-snow" points="' + x + ',' + py + ' ' + (x - dx) + ',' + (py + dy) + ' ' + (x - dx * .55) + ',' + (py + dy * .8) + ' ' + (x - dx * .2) + ',' + (py + dy * 1.04) + ' ' + (x + dx * .12) + ',' + (py + dy * .86) + '"/>' +
+           '<polygon class="c-snows" points="' + x + ',' + py + ' ' + (x + dx * .12) + ',' + (py + dy * .86) + ' ' + (x + dx * .4) + ',' + (py + dy * 1.02) + ' ' + (x + dx * .7) + ',' + (py + dy * .82) + ' ' + (x + dx) + ',' + (py + dy) + '"/>';
+    }
+    return g;
+  }).join('');
+
+  const trees = [];
+  for (let i = 0; i < 170; i++) {
+    const x = rnd() * W, top = near(x) + 6, bot = fore(x) + 8;
+    const y = top + (bot - top) * rnd();
+    const s = Math.max(0.45, Math.min(1.5, 0.5 + (y - 590) / 170));
+    trees.push([x, y, s]);
+  }
+  trees.sort((a, b) => a[1] - b[1]);
+  const treeSvg = trees.map(([x, y, s]) =>
+    '<use href="#pine" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + s.toFixed(2) + ')"/>').join('');
+
+  const scene = document.getElementById('scene');
+  scene.innerHTML =
+    '<defs><g id="pine"><polygon class="c-t" points="0,-62 -11,-42 -5,-42 -17,-24 -9,-24 -23,0 0,0"/><polygon class="c-ts" points="0,-62 11,-42 5,-42 17,-24 9,-24 23,0 0,0"/></g></defs>' +
+    stars + cloud(820, 128, 1) + cloud(1020, 196, .65) + birds +
+    '<g class="sun"><circle class="c-halo" cx="1290" cy="205" r="118"/><circle class="c-sun" cx="1290" cy="205" r="72"/></g>' +
+    '<path class="c-m1" d="' + area(far) + '"/>' + peakSvg +
+    '<path class="c-m3" d="' + area(near) + '"/>' + treeSvg +
+    '<path class="c-f" d="' + area(fore) + '"/>';
+
+  const wide = matchMedia('(min-width: 1000px)');
+  const fit = () => scene.setAttribute('preserveAspectRatio', wide.matches ? 'xMidYMax slice' : 'xMaxYMax slice');
+  fit();
+  wide.addEventListener('change', fit);
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    const addr = document.getElementById('addr').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(addr);
+      copy.textContent = 'Kopiert';
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById('addr'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      copy.textContent = 'Markiert, jetzt Strg+C';
+    }
+    setTimeout(() => { copy.textContent = 'Adresse kopieren'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
